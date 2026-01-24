@@ -28,13 +28,11 @@ export class CardRenderer {
 
     return `
       <div class="card-corner-top">
-        <span class="card-suit">${suitSymbol}</span>
-        <span class="card-rank">${rankDisplay}</span>
+        <span class="card-suit">${suitSymbol}</span><span class="card-rank">${rankDisplay}</span>
       </div>
       <div class="card-suit-center">${suitSymbol}</div>
       <div class="card-corner-bottom">
-        <span class="card-suit">${suitSymbol}</span>
-        <span class="card-rank">${rankDisplay}</span>
+        <span class="card-suit">${suitSymbol}</span><span class="card-rank">${rankDisplay}</span>
       </div>
     `;
   }

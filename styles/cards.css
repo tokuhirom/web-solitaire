@@ -55,8 +55,9 @@
 .card-corner-bottom {
   position: absolute;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
+  gap: 1px;
   font-size: 14px;
   font-weight: bold;
   line-height: 1;
@@ -75,11 +76,10 @@
 
 .card-rank {
   font-size: 16px;
-  margin-bottom: 2px;
 }
 
 .card-suit {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .card-suit-center {
