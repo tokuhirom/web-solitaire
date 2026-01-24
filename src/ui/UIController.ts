@@ -182,7 +182,7 @@ export class UIController {
 
   /**
    * Change draw mode
-   * Starting a new game is required when changing draw mode
+   * Disabled once the game has started
    */
   private changeDrawMode(): void {
     const mode = parseInt(this.drawModeSelect.value) as DrawMode;
@@ -198,13 +198,10 @@ export class UIController {
     const hasPlayed = state.moveCount > 0;
 
     if (hasPlayed) {
-      // Ask for confirmation before starting new game
-      const confirmMsg = `Changing draw mode will start a new game. Current progress will be lost.\n\nSwitch to Draw ${mode}?`;
-      if (!confirm(confirmMsg)) {
-        // User cancelled, revert the select
-        this.drawModeSelect.value = currentMode.toString();
-        return;
-      }
+      // Not allowed to change after game has started
+      alert('Cannot change draw mode after making moves. Start a new game to change the draw mode.');
+      this.drawModeSelect.value = currentMode.toString();
+      return;
     }
 
     // Change mode and start new game
@@ -217,7 +214,7 @@ export class UIController {
 
   /**
    * Change solvable-only mode
-   * Starting a new game is required when changing this setting
+   * Disabled once the game has started
    */
   private changeSolvableOnly(): void {
     const solvableOnly = this.solvableOnlyCheckbox.checked;
@@ -233,14 +230,10 @@ export class UIController {
     const hasPlayed = state.moveCount > 0;
 
     if (hasPlayed) {
-      // Ask for confirmation before starting new game
-      const modeText = solvableOnly ? 'Winnable Only mode' : 'Random mode';
-      const confirmMsg = `Changing to ${modeText} will start a new game. Current progress will be lost.\n\nContinue?`;
-      if (!confirm(confirmMsg)) {
-        // User cancelled, revert the checkbox
-        this.solvableOnlyCheckbox.checked = currentSolvableOnly;
-        return;
-      }
+      // Not allowed to change after game has started
+      alert('Cannot change this setting after making moves. Start a new game to change the setting.');
+      this.solvableOnlyCheckbox.checked = currentSolvableOnly;
+      return;
     }
 
     // Change mode and start new game
@@ -337,6 +330,10 @@ export class UIController {
     this.undoBtn.disabled = !this.gameState.canUndo();
     this.redoBtn.disabled = !this.gameState.canRedo();
     this.autoCompleteBtn.disabled = !this.gameState.canAutoComplete();
+
+    // Disable draw mode and winnable-only settings after first move
+    this.drawModeSelect.disabled = state.moveCount > 0;
+    this.solvableOnlyCheckbox.disabled = state.moveCount > 0;
 
     // Update stats
     this.gameView.updateMoveCount(state.moveCount);
