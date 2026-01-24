@@ -68,4 +68,5 @@ export interface GameStateData {
   drawMode: DrawMode;
   moveCount: number;
   startTime: number;
+  moves: Move[]; // Move history for undo/redo
 }

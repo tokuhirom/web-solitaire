@@ -308,7 +308,8 @@ export class GameState {
       tableau: this.tableau.map(t => t.map(c => c.toData())),
       drawMode: this.drawMode,
       moveCount: this.history.getMoveCount(),
-      startTime: this.startTime
+      startTime: this.startTime,
+      moves: this.history.getPastMoves()
     };
   }
 
@@ -359,6 +360,11 @@ export class GameState {
     state.tableau = data.tableau.map(t => t.map(c => Card.fromData(c)));
     state.drawMode = data.drawMode;
     state.startTime = data.startTime;
+
+    // Restore move history (handle old data without moves)
+    if (data.moves) {
+      state.history.restore(data.moves);
+    }
 
     return state;
   }

@@ -84,4 +84,12 @@ export class History {
   getPastMoves(): Move[] {
     return [...this.past];
   }
+
+  /**
+   * Restore history from saved moves (for deserialization)
+   */
+  restore(moves: Move[]): void {
+    this.past = [...moves];
+    this.future = [];
+  }
 }
