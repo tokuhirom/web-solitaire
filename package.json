@@ -1,0 +1,27 @@
+{
+  "name": "web-solitaire",
+  "version": "1.0.0",
+  "description": "Klondike Solitaire game with mobile-friendly drag and drop",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run lint && tsc && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint src",
+    "lint:fix": "oxlint --fix src"
+  },
+  "keywords": [
+    "solitaire",
+    "klondike",
+    "game",
+    "cards"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^25.0.10",
+    "oxlint": "^1.41.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}

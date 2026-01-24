@@ -1,0 +1,341 @@
+/* Mobile optimizations */
+
+/* Prevent zoom on double-tap */
+* {
+  touch-action: manipulation;
+}
+
+.card {
+  touch-action: none; /* Allow full touch control for drag */
+}
+
+/* Disable tap highlight */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Tablet (medium screens) */
+@media (max-width: 768px) {
+  :root {
+    --card-width: 60px;
+    --card-height: 84px;
+    --pile-spacing: 15px;
+  }
+
+  #app {
+    padding: 15px;
+  }
+
+  #controls {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  button {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  select {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  #game-container {
+    gap: 30px;
+  }
+
+  .card-rank {
+    font-size: 14px;
+  }
+
+  .card-suit {
+    font-size: 12px;
+  }
+
+  .card-suit-center {
+    font-size: 36px;
+  }
+
+  .tableau-pile {
+    min-height: 350px;
+  }
+
+  .tableau-card {
+    top: calc(var(--card-index) * 20px);
+  }
+
+  .waste-card {
+    left: calc(var(--card-index) * 15px);
+  }
+
+  #status {
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+
+/* Mobile (small screens) */
+@media (max-width: 480px) {
+  :root {
+    --card-width: 50px;
+    --card-height: 70px;
+    --pile-spacing: 10px;
+  }
+
+  #app {
+    padding: 10px;
+  }
+
+  #controls {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  select {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  #game-container {
+    gap: 25px;
+    padding: 15px 0;
+  }
+
+  /* Adjust card font sizes */
+  .card-corner-top,
+  .card-corner-bottom {
+    font-size: 11px;
+  }
+
+  .card-rank {
+    font-size: 12px;
+    margin-bottom: 1px;
+  }
+
+  .card-suit {
+    font-size: 10px;
+  }
+
+  .card-suit-center {
+    font-size: 32px;
+  }
+
+  /* Tighter card spacing for mobile */
+  .tableau-card {
+    top: calc(var(--card-index) * 18px);
+  }
+
+  .waste-card {
+    left: calc(var(--card-index) * 12px);
+  }
+
+  /* Ensure minimum touch target size (44x44px recommended) */
+  .card {
+    min-width: 50px;
+    min-height: 70px;
+  }
+
+  .tableau-pile {
+    min-height: 300px;
+  }
+
+  /* Top row adjustments */
+  #top-row {
+    gap: 8px;
+  }
+
+  .foundation-container {
+    gap: 8px;
+  }
+
+  #tableau-row {
+    gap: 8px;
+  }
+
+  /* Status bar */
+  #status {
+    font-size: 12px;
+    padding: 10px;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  #status span {
+    padding: 3px 10px;
+  }
+
+  /* Card count indicator */
+  .card-count {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+
+  .reload-icon {
+    font-size: 28px;
+  }
+}
+
+/* Extra small screens (very small phones) */
+@media (max-width: 360px) {
+  :root {
+    --card-width: 45px;
+    --card-height: 63px;
+    --pile-spacing: 8px;
+  }
+
+  #app {
+    padding: 8px;
+  }
+
+  button {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  select {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .tableau-card {
+    top: calc(var(--card-index) * 16px);
+  }
+
+  .waste-card {
+    left: calc(var(--card-index) * 10px);
+  }
+
+  .card-suit-center {
+    font-size: 28px;
+  }
+
+  .tableau-pile {
+    min-height: 280px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+  #app {
+    padding: 10px;
+  }
+
+  #game-container {
+    gap: 20px;
+  }
+
+  .tableau-pile {
+    min-height: 250px;
+  }
+
+  .tableau-card {
+    top: calc(var(--card-index) * 15px);
+  }
+
+  #controls {
+    padding: 8px;
+  }
+
+  button, select {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Touch-specific enhancements */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* More prominent feedback */
+  button:active {
+    transform: scale(0.95);
+  }
+
+  .card:active:not(.card-back) {
+    transform: scale(1.02);
+  }
+
+  /* Reduce animations for better performance */
+  .card {
+    transition: transform 0.1s ease-out;
+  }
+
+  /* Enhance drag feedback */
+  .card-dragging {
+    transform: scale(1.08) translateZ(0);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  /* More visible drop targets */
+  .drop-target-valid {
+    box-shadow: 0 0 0 4px #4CAF50;
+  }
+
+  .drop-target-invalid {
+    box-shadow: 0 0 0 4px #f44336;
+  }
+}
+
+/* High DPI screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .card {
+    border-width: 0.5px;
+  }
+
+  .card-placeholder {
+    border-width: 1.5px;
+  }
+}
+
+/* Dark mode support (system preference) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --green-felt: #0a5c42;
+    --dark-green: #084d36;
+  }
+
+  .card {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card {
+    animation: none;
+  }
+}
+
+/* Print styles (hide interactive elements) */
+@media print {
+  #controls,
+  #status {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .card-dragging {
+    opacity: 1;
+    transform: none;
+  }
+}

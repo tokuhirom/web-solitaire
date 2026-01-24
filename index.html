@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Klondike Solitaire - Mobile-friendly card game">
+  <title>Klondike Solitaire</title>
+  <link rel="stylesheet" href="/styles/cards.css">
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/mobile.css">
+</head>
+<body>
+  <div id="app">
+    <div id="controls">
+      <button id="new-game-btn">New Game</button>
+      <button id="undo-btn" disabled>Undo</button>
+      <button id="redo-btn" disabled>Redo</button>
+      <select id="draw-mode">
+        <option value="1">Draw 1</option>
+        <option value="3" selected>Draw 3</option>
+      </select>
+      <button id="auto-complete-btn" disabled>Auto Complete</button>
+    </div>
+
+    <div id="game-container">
+      <div id="top-row">
+        <div id="stock-pile" class="pile stock-pile"></div>
+        <div id="waste-pile" class="pile waste-pile"></div>
+        <div class="foundation-container">
+          <div id="foundation-0" class="pile foundation-pile" data-index="0"></div>
+          <div id="foundation-1" class="pile foundation-pile" data-index="1"></div>
+          <div id="foundation-2" class="pile foundation-pile" data-index="2"></div>
+          <div id="foundation-3" class="pile foundation-pile" data-index="3"></div>
+        </div>
+      </div>
+
+      <div id="tableau-row">
+        <div id="tableau-0" class="pile tableau-pile" data-index="0"></div>
+        <div id="tableau-1" class="pile tableau-pile" data-index="1"></div>
+        <div id="tableau-2" class="pile tableau-pile" data-index="2"></div>
+        <div id="tableau-3" class="pile tableau-pile" data-index="3"></div>
+        <div id="tableau-4" class="pile tableau-pile" data-index="4"></div>
+        <div id="tableau-5" class="pile tableau-pile" data-index="5"></div>
+        <div id="tableau-6" class="pile tableau-pile" data-index="6"></div>
+      </div>
+    </div>
+
+    <div id="status">
+      <span id="moves-count">Moves: 0</span>
+      <span id="time-elapsed">Time: 0:00</span>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

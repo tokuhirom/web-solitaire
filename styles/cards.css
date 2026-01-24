@@ -1,0 +1,197 @@
+/* Card styling */
+
+:root {
+  --card-width: 80px;
+  --card-height: 112px;
+  --card-border-radius: 8px;
+  --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card {
+  width: var(--card-width);
+  height: var(--card-height);
+  background: white;
+  border: 1px solid #333;
+  border-radius: var(--card-border-radius);
+  position: relative;
+  box-shadow: var(--card-shadow);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+/* Card back (face-down) */
+.card-back {
+  background:
+    linear-gradient(45deg, #1e3a8a 25%, transparent 25%),
+    linear-gradient(-45deg, #1e3a8a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1e3a8a 75%),
+    linear-gradient(-45deg, transparent 75%, #1e3a8a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #3b82f6;
+  cursor: default;
+}
+
+/* Card colors */
+.card-red {
+  color: #dc2626;
+}
+
+.card-black {
+  color: #000;
+}
+
+/* Card face layout */
+.card-corner-top,
+.card-corner-bottom {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.card-corner-top {
+  top: 4px;
+  left: 4px;
+}
+
+.card-corner-bottom {
+  bottom: 4px;
+  right: 4px;
+  transform: rotate(180deg);
+}
+
+.card-rank {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.card-suit {
+  font-size: 14px;
+}
+
+.card-suit-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  opacity: 0.3;
+}
+
+/* Card placeholder (empty pile) */
+.card-placeholder {
+  width: var(--card-width);
+  height: var(--card-height);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: var(--card-border-radius);
+  background: rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 24px;
+}
+
+/* Stock empty indicator */
+.stock-empty {
+  cursor: pointer;
+}
+
+.stock-empty:hover {
+  background: rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.reload-icon {
+  font-size: 36px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Dragging state */
+.card-dragging {
+  opacity: 0.7;
+  transform: scale(1.05) translateZ(0);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  cursor: grabbing;
+  transition: none;
+  z-index: 1000;
+}
+
+/* Drop target highlighting */
+.drop-target-valid {
+  box-shadow: 0 0 0 3px #4CAF50;
+  animation: pulse-green 1s infinite;
+}
+
+.drop-target-invalid {
+  box-shadow: 0 0 0 3px #f44336;
+}
+
+@keyframes pulse-green {
+  0%, 100% {
+    box-shadow: 0 0 0 3px #4CAF50;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(76, 175, 80, 0.5);
+  }
+}
+
+/* Card in specific piles */
+.stock-card {
+  cursor: pointer;
+}
+
+.stock-card:hover {
+  transform: translateY(-2px);
+}
+
+.waste-card {
+  position: absolute;
+  left: calc(var(--card-index) * 20px);
+}
+
+.tableau-card {
+  position: absolute;
+  top: calc(var(--card-index) * 25px);
+  left: 0;
+}
+
+/* Card count indicator (for stock) */
+.card-count {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  pointer-events: none;
+}
