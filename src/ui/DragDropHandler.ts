@@ -3,6 +3,7 @@ import { PileType } from '../types/index.js';
 export interface DragDropCallbacks {
   onMove: (fromPile: PileType, fromIndex: number, toPile: PileType, toIndex: number, cardCount: number) => boolean;
   onStockClick: () => void;
+  onCardDoubleClick: (pile: PileType, index: number) => boolean;
 }
 
 export class DragDropHandler {
@@ -13,6 +14,9 @@ export class DragDropHandler {
   private offsetX: number = 0;
   private offsetY: number = 0;
   private activeTouch: Touch | null = null;
+  private lastTapTime: number = 0;
+  private lastTapTarget: HTMLElement | null = null;
+  private readonly DOUBLE_TAP_DELAY = 300; // ms
 
   constructor(callbacks: DragDropCallbacks) {
     this.callbacks = callbacks;
@@ -62,6 +66,41 @@ export class DragDropHandler {
   }
 
   /**
+   * Check if this is a double tap/click
+   */
+  private isDoubleTap(card: HTMLElement): boolean {
+    const now = Date.now();
+    const isDouble =
+      this.lastTapTarget === card &&
+      (now - this.lastTapTime) < this.DOUBLE_TAP_DELAY;
+
+    this.lastTapTime = now;
+    this.lastTapTarget = card;
+
+    return isDouble;
+  }
+
+  /**
+   * Handle double click on card (auto-move to foundation)
+   */
+  private handleDoubleClick(card: HTMLElement): boolean {
+    const sourceInfo = this.getCardSourceInfo(card);
+    if (!sourceInfo) {
+      return false;
+    }
+
+    // Try to auto-move to foundation
+    const success = this.callbacks.onCardDoubleClick(sourceInfo.pile, sourceInfo.index);
+
+    if (success) {
+      // Haptic feedback on success
+      this.vibrate(20);
+    }
+
+    return success;
+  }
+
+  /**
    * Mouse down - start drag
    */
   private onMouseDown(e: MouseEvent): void {
@@ -74,6 +113,13 @@ export class DragDropHandler {
 
     // Don't drag cards in stock or waste that aren't the top card
     if (this.shouldPreventDrag(card)) {
+      return;
+    }
+
+    // Check for double click
+    if (this.isDoubleTap(card)) {
+      e.preventDefault();
+      this.handleDoubleClick(card);
       return;
     }
 
@@ -98,6 +144,13 @@ export class DragDropHandler {
 
     // Don't drag cards in stock
     if (this.shouldPreventDrag(card)) {
+      return;
+    }
+
+    // Check for double tap
+    if (this.isDoubleTap(card)) {
+      e.preventDefault();
+      this.handleDoubleClick(card);
       return;
     }
 

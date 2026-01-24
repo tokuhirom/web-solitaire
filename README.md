@@ -7,6 +7,7 @@ A mobile-friendly Klondike Solitaire game built with TypeScript, Vite, and pure 
 - **Classic Klondike Rules**: Standard solitaire gameplay with tableau, foundation, stock, and waste piles
 - **Draw Modes**: Choose between 1-card or 3-card draw from the stock
 - **Mobile Optimized**: Touch-friendly drag and drop with haptic feedback
+- **Smart Auto-Move**: Double tap/click any card to automatically move it to foundation
 - **Undo/Redo**: Full move history with unlimited undo/redo
 - **Auto Complete**: Automatically complete the game when all tableau cards are revealed
 - **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
@@ -63,6 +64,7 @@ Move all 52 cards to the four foundation piles, building each suit from Ace to K
 ### Touch Devices
 - **Tap Stock**: Draw cards
 - **Drag Card**: Touch and hold, then drag to destination
+- **Double Tap Card**: Automatically move card to foundation (if valid)
 - **Valid Drop**: Green highlight indicates valid move
 - **Invalid Drop**: Red highlight indicates invalid move
 - **Haptic Feedback**: Short vibration on drag start and successful drop (if supported)
@@ -70,7 +72,8 @@ Move all 52 cards to the four foundation piles, building each suit from Ace to K
 ### Desktop
 - **Click Stock**: Draw cards
 - **Drag Card**: Click and drag to destination
-- **All mobile features work with mouse as well**
+- **Double Click Card**: Automatically move card to foundation (if valid)
+- **Keyboard Shortcuts**: Ctrl+Z (undo), Ctrl+Y (redo), N (new game)
 
 ## Project Structure
 

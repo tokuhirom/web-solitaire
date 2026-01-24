@@ -29,7 +29,8 @@ export class UIController {
     // Initialize drag and drop
     new DragDropHandler({
       onMove: this.handleMove.bind(this),
-      onStockClick: this.handleStockClick.bind(this)
+      onStockClick: this.handleStockClick.bind(this),
+      onCardDoubleClick: this.handleCardDoubleClick.bind(this)
     });
 
     this.initializeEventListeners();
@@ -124,6 +125,29 @@ export class UIController {
     this.gameState.drawFromStock();
     this.saveGame();
     this.render();
+  }
+
+  /**
+   * Handle card double click (auto-move to foundation)
+   */
+  private handleCardDoubleClick(fromPile: PileType, fromIndex: number): boolean {
+    // Can't move from stock
+    if (fromPile === PileType.STOCK) {
+      return false;
+    }
+
+    // Try to move to each foundation
+    for (let i = 0; i < 4; i++) {
+      const success = this.gameState.moveCards(fromPile, fromIndex, PileType.FOUNDATION, i, 1);
+      if (success) {
+        this.saveGame();
+        this.render();
+        this.checkWinCondition();
+        return true;
+      }
+    }
+
+    return false;
   }
 
   /**
