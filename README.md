@@ -138,7 +138,7 @@ This project is configured for automatic deployment to GitHub Pages via GitHub A
 
 ## License
 
-ISC
+MIT
 
 ## Credits
 
