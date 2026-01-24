@@ -313,9 +313,114 @@ export class UIController {
       const minutes = Math.floor(elapsed / 60);
       const seconds = elapsed % 60;
 
+      // Start victory celebration animation
+      this.playVictoryCelebration();
+
       setTimeout(() => {
         alert(`Congratulations! You won!\nTime: ${minutes}:${seconds.toString().padStart(2, '0')}\nMoves: ${state.moveCount}`);
-      }, 500);
+      }, 1000);
+    }
+  }
+
+  /**
+   * Play victory celebration animation
+   */
+  private playVictoryCelebration(): void {
+    // Add victory overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'victory-overlay';
+    document.body.appendChild(overlay);
+
+    // Remove overlay after animation
+    setTimeout(() => {
+      overlay.remove();
+    }, 2000);
+
+    // Animate all cards in foundations
+    const foundationPiles = document.querySelectorAll('.foundation-pile');
+    let cardDelay = 0;
+
+    foundationPiles.forEach((pile) => {
+      const cards = pile.querySelectorAll('.card');
+      cards.forEach((card) => {
+        setTimeout(() => {
+          this.animateVictoryCard(card as HTMLElement);
+        }, cardDelay);
+        cardDelay += 50; // Stagger the animation
+      });
+    });
+
+    // Add confetti
+    this.createConfetti();
+  }
+
+  /**
+   * Animate a single card for victory celebration
+   */
+  private animateVictoryCard(card: HTMLElement): void {
+    // Random direction and distance
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 800 + Math.random() * 400;
+    const flyX = Math.cos(angle) * distance;
+    const flyY = Math.sin(angle) * distance - 200; // Bias upward
+
+    // Random 3D rotation axis
+    const rotateX = Math.random();
+    const rotateY = Math.random();
+    const rotateZ = Math.random();
+
+    // Set CSS custom properties for animation
+    card.style.setProperty('--fly-x', `${flyX}px`);
+    card.style.setProperty('--fly-y', `${flyY}px`);
+    card.style.setProperty('--rotate-x', rotateX.toString());
+    card.style.setProperty('--rotate-y', rotateY.toString());
+    card.style.setProperty('--rotate-z', rotateZ.toString());
+
+    // Add victory animation class
+    card.classList.add('card-victory');
+
+    // Haptic feedback
+    if ('vibrate' in navigator) {
+      navigator.vibrate(30);
+    }
+  }
+
+  /**
+   * Create confetti particles
+   */
+  private createConfetti(): void {
+    const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7'];
+    const confettiCount = 100;
+
+    for (let i = 0; i < confettiCount; i++) {
+      setTimeout(() => {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+
+        // Random position across the top of the screen
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.top = '-10px';
+
+        // Random color
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.setProperty('--confetti-color', color);
+
+        // Random size
+        const size = 5 + Math.random() * 10;
+        confetti.style.width = `${size}px`;
+        confetti.style.height = `${size}px`;
+
+        // Random animation delay
+        confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+        confetti.style.animationDuration = `${2 + Math.random()}s`;
+
+        document.body.appendChild(confetti);
+
+        // Remove after animation
+        setTimeout(() => {
+          confetti.remove();
+        }, 3500);
+      }, i * 10);
     }
   }
 
