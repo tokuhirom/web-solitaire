@@ -182,20 +182,74 @@ export class UIController {
 
   /**
    * Change draw mode
+   * Starting a new game is required when changing draw mode
    */
   private changeDrawMode(): void {
     const mode = parseInt(this.drawModeSelect.value) as DrawMode;
+    const currentMode = this.gameState.getDrawMode();
+
+    // If mode hasn't actually changed, do nothing
+    if (mode === currentMode) {
+      return;
+    }
+
+    // Check if game has been played
+    const state = this.gameState.getState();
+    const hasPlayed = state.moveCount > 0;
+
+    if (hasPlayed) {
+      // Ask for confirmation before starting new game
+      const confirmMsg = `Changing draw mode will start a new game. Current progress will be lost.\n\nSwitch to Draw ${mode}?`;
+      if (!confirm(confirmMsg)) {
+        // User cancelled, revert the select
+        this.drawModeSelect.value = currentMode.toString();
+        return;
+      }
+    }
+
+    // Change mode and start new game
     this.gameState.setDrawMode(mode);
+    this.gameState.newGame();
     this.saveGame();
+    this.render();
+    this.startTimer();
   }
 
   /**
    * Change solvable-only mode
+   * Starting a new game is required when changing this setting
    */
   private changeSolvableOnly(): void {
     const solvableOnly = this.solvableOnlyCheckbox.checked;
+    const currentSolvableOnly = this.gameState.getSolvableOnly();
+
+    // If setting hasn't actually changed, do nothing
+    if (solvableOnly === currentSolvableOnly) {
+      return;
+    }
+
+    // Check if game has been played
+    const state = this.gameState.getState();
+    const hasPlayed = state.moveCount > 0;
+
+    if (hasPlayed) {
+      // Ask for confirmation before starting new game
+      const modeText = solvableOnly ? 'Winnable Only mode' : 'Random mode';
+      const confirmMsg = `Changing to ${modeText} will start a new game. Current progress will be lost.\n\nContinue?`;
+      if (!confirm(confirmMsg)) {
+        // User cancelled, revert the checkbox
+        this.solvableOnlyCheckbox.checked = currentSolvableOnly;
+        return;
+      }
+    }
+
+    // Change mode and start new game
     this.gameState.setSolvableOnly(solvableOnly);
     localStorage.setItem('solitaire-solvable-only', solvableOnly.toString());
+    this.gameState.newGame();
+    this.saveGame();
+    this.render();
+    this.startTimer();
   }
 
   /**

@@ -57,16 +57,21 @@ Move all 52 cards to the four foundation piles, building each suit from Ace to K
 - **Tableau**: Build down in descending rank with alternating colors (e.g., red 7 on black 8)
 - **Foundation**: Build up from Ace to King in the same suit
 - **Empty Tableau**: Only Kings can be placed on empty tableau piles
-- **Stock**: Draw 1 or 3 cards at a time (configurable)
+- **Stock**: Draw 1 or 3 cards at a time (set before starting a game)
 - **Auto-flip**: When a face-down card is uncovered, it automatically flips face-up
 
-### Winnable Only Mode
+### Game Settings
+
+#### Draw Mode (Draw 1 / Draw 3)
+Choose how many cards to draw from the stock at once. **Note**: Changing this setting during a game will start a new game.
+
+#### Winnable Only Mode
 Enable the "Winnable Only" checkbox to generate only games that are likely to be solvable. This uses heuristic analysis to filter out obviously unwinnable layouts:
 - Checks for accessible Aces
 - Avoids problematic tableau structures (e.g., all same-color cards)
 - Detects deadlocks (e.g., buried Kings with empty piles)
 
-**Note**: Random Klondike games have approximately 79-82% win rate. Winnable Only mode significantly improves your chances while maintaining the challenge.
+**Note**: Random Klondike games have approximately 79-82% win rate. Winnable Only mode significantly improves your chances while maintaining the challenge. Changing this setting during a game will start a new game.
 
 ## Mobile Controls
 
