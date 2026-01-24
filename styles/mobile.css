@@ -1,11 +1,5 @@
 /* Mobile optimizations */
 
-/* Prevent edge swipe navigation and pull-to-refresh */
-html, body {
-  overscroll-behavior: none;
-  -webkit-overflow-scrolling: touch;
-}
-
 /* Prevent zoom on double-tap */
 * {
   touch-action: manipulation;
