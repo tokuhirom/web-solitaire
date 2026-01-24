@@ -10,6 +10,12 @@ const getGitHash = () => {
   }
 };
 
+// Get build timestamp
+const getBuildTimestamp = () => {
+  const now = new Date();
+  return now.toISOString();
+};
+
 export default defineConfig({
   base: '/web-solitaire/',
   build: {
@@ -22,5 +28,6 @@ export default defineConfig({
   },
   define: {
     __COMMIT_HASH__: JSON.stringify(getGitHash()),
+    __BUILD_TIMESTAMP__: JSON.stringify(getBuildTimestamp()),
   },
 });
