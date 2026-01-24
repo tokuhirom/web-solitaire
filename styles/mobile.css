@@ -188,16 +188,21 @@ html, body {
   }
 }
 
-/* Extra small screens (very small phones) */
-@media (max-width: 360px) {
+/* Extra small screens (Galaxy Z Fold folded, narrow phones) */
+@media (max-width: 400px) {
   :root {
-    --card-width: 45px;
-    --card-height: 63px;
-    --pile-spacing: 8px;
+    --card-width: 44px;
+    --card-height: 62px;
+    --pile-spacing: 6px;
   }
 
   #app {
-    padding: 8px;
+    padding: 6px;
+  }
+
+  #controls {
+    padding: 6px;
+    gap: 4px;
   }
 
   button {
@@ -210,20 +215,68 @@ html, body {
     font-size: 11px;
   }
 
+  .checkbox-label {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+  }
+
+  #game-container {
+    gap: 20px;
+    padding: 10px 0;
+  }
+
+  /* Very tight card spacing */
   .tableau-card {
     top: calc(var(--card-index) * 16px);
   }
 
   .waste-card {
-    left: calc(var(--card-index) * 10px);
+    left: calc(var(--card-index) * 8px);
+  }
+
+  /* Smaller fonts */
+  .card-corner-top,
+  .card-corner-bottom {
+    font-size: 10px;
+  }
+
+  .card-rank {
+    font-size: 11px;
+  }
+
+  .card-suit {
+    font-size: 9px;
   }
 
   .card-suit-center {
-    font-size: 28px;
+    font-size: 26px;
   }
 
   .tableau-pile {
-    min-height: 280px;
+    min-height: 270px;
+  }
+
+  #status {
+    font-size: 11px;
+    padding: 8px;
+  }
+
+  /* Top row adjustments for narrow screens */
+  #top-row {
+    gap: 6px;
+  }
+
+  .foundation-container {
+    gap: 6px;
+  }
+
+  #tableau-row {
+    gap: 6px;
   }
 }
 
