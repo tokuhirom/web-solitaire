@@ -13,6 +13,7 @@ export class UIController {
   private undoBtn: HTMLButtonElement;
   private redoBtn: HTMLButtonElement;
   private drawModeSelect: HTMLSelectElement;
+  private solvableOnlyCheckbox: HTMLInputElement;
   private autoCompleteBtn: HTMLButtonElement;
 
   constructor() {
@@ -24,6 +25,7 @@ export class UIController {
     this.undoBtn = document.getElementById('undo-btn') as HTMLButtonElement;
     this.redoBtn = document.getElementById('redo-btn') as HTMLButtonElement;
     this.drawModeSelect = document.getElementById('draw-mode') as HTMLSelectElement;
+    this.solvableOnlyCheckbox = document.getElementById('solvable-only') as HTMLInputElement;
     this.autoCompleteBtn = document.getElementById('auto-complete-btn') as HTMLButtonElement;
 
     // Initialize drag and drop
@@ -45,6 +47,7 @@ export class UIController {
     this.undoBtn.addEventListener('click', () => this.undo());
     this.redoBtn.addEventListener('click', () => this.redo());
     this.drawModeSelect.addEventListener('change', () => this.changeDrawMode());
+    this.solvableOnlyCheckbox.addEventListener('change', () => this.changeSolvableOnly());
     this.autoCompleteBtn.addEventListener('click', () => this.autoComplete());
 
     // Keyboard shortcuts
@@ -68,6 +71,13 @@ export class UIController {
    */
   private loadOrStartNewGame(): void {
     const savedGame = localStorage.getItem('solitaire-game');
+    const savedSolvableOnly = localStorage.getItem('solitaire-solvable-only');
+
+    // Load solvable-only preference
+    if (savedSolvableOnly !== null) {
+      this.solvableOnlyCheckbox.checked = savedSolvableOnly === 'true';
+      this.gameState.setSolvableOnly(savedSolvableOnly === 'true');
+    }
 
     if (savedGame) {
       try {
@@ -177,6 +187,15 @@ export class UIController {
     const mode = parseInt(this.drawModeSelect.value) as DrawMode;
     this.gameState.setDrawMode(mode);
     this.saveGame();
+  }
+
+  /**
+   * Change solvable-only mode
+   */
+  private changeSolvableOnly(): void {
+    const solvableOnly = this.solvableOnlyCheckbox.checked;
+    this.gameState.setSolvableOnly(solvableOnly);
+    localStorage.setItem('solitaire-solvable-only', solvableOnly.toString());
   }
 
   /**

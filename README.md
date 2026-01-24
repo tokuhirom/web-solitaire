@@ -6,6 +6,7 @@ A mobile-friendly Klondike Solitaire game built with TypeScript, Vite, and pure 
 
 - **Classic Klondike Rules**: Standard solitaire gameplay with tableau, foundation, stock, and waste piles
 - **Draw Modes**: Choose between 1-card or 3-card draw from the stock
+- **Winnable Only Mode**: Optional filter to generate only winnable game layouts
 - **Mobile Optimized**: Touch-friendly drag and drop with haptic feedback
 - **Smart Auto-Move**: Double tap/click any card to automatically move it to foundation
 - **Undo/Redo**: Full move history with unlimited undo/redo
@@ -58,6 +59,14 @@ Move all 52 cards to the four foundation piles, building each suit from Ace to K
 - **Empty Tableau**: Only Kings can be placed on empty tableau piles
 - **Stock**: Draw 1 or 3 cards at a time (configurable)
 - **Auto-flip**: When a face-down card is uncovered, it automatically flips face-up
+
+### Winnable Only Mode
+Enable the "Winnable Only" checkbox to generate only games that are likely to be solvable. This uses heuristic analysis to filter out obviously unwinnable layouts:
+- Checks for accessible Aces
+- Avoids problematic tableau structures (e.g., all same-color cards)
+- Detects deadlocks (e.g., buried Kings with empty piles)
+
+**Note**: Random Klondike games have approximately 79-82% win rate. Winnable Only mode significantly improves your chances while maintaining the challenge.
 
 ## Mobile Controls
 

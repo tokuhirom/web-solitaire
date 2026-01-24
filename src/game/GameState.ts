@@ -10,18 +10,23 @@ export class GameState {
   private foundations: Card[][] = [[], [], [], []];
   private tableau: Card[][] = [[], [], [], [], [], [], []];
   private drawMode: DrawMode = DrawMode.THREE_CARD;
+  private solvableOnly: boolean = false;
   private history: History = new History();
   private startTime: number = Date.now();
 
-  constructor(drawMode: DrawMode = DrawMode.THREE_CARD) {
+  constructor(drawMode: DrawMode = DrawMode.THREE_CARD, solvableOnly: boolean = false) {
     this.drawMode = drawMode;
+    this.solvableOnly = solvableOnly;
   }
 
   /**
    * Start a new game
    */
   newGame(): void {
-    const { tableau, stock } = Deck.dealKlondike();
+    const { tableau, stock } = Deck.dealKlondike({
+      solvableOnly: this.solvableOnly,
+      drawMode: this.drawMode
+    });
 
     this.stock = stock;
     this.waste = [];
@@ -324,6 +329,14 @@ export class GameState {
 
   getDrawMode(): DrawMode {
     return this.drawMode;
+  }
+
+  setSolvableOnly(value: boolean): void {
+    this.solvableOnly = value;
+  }
+
+  getSolvableOnly(): boolean {
+    return this.solvableOnly;
   }
 
   /**
