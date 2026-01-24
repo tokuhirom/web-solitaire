@@ -190,6 +190,12 @@ select {
   padding: 5px 15px;
 }
 
+#version {
+  font-size: 12px;
+  opacity: 0.7;
+  font-weight: 400;
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   height: 8px;

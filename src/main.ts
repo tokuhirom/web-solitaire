@@ -5,7 +5,15 @@ import './types/index.js';
 document.addEventListener('DOMContentLoaded', () => {
   new UIController();
 
+  // Display version info
+  const versionElement = document.getElementById('version');
+  if (versionElement) {
+    versionElement.textContent = `v${__COMMIT_HASH__}`;
+    versionElement.title = `Build: ${__COMMIT_HASH__}`;
+  }
+
   console.log('Klondike Solitaire initialized');
+  console.log(`Version: ${__COMMIT_HASH__}`);
   console.log('Controls:');
   console.log('- Drag cards to move them');
   console.log('- Click stock to draw cards');
