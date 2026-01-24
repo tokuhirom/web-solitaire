@@ -90,6 +90,7 @@
   #controls {
     padding: 8px;
     gap: 6px;
+    margin-bottom: 10px;
   }
 
   button {
@@ -103,8 +104,8 @@
   }
 
   #game-container {
-    gap: 25px;
-    padding: 15px 0;
+    gap: 15px;
+    padding: 10px 0;
   }
 
   /* Adjust card font sizes */
@@ -160,6 +161,7 @@
 
   /* Status bar */
   #status {
+    margin-top: 10px;
     font-size: 12px;
     padding: 10px;
     flex-direction: column;
@@ -197,6 +199,7 @@
   #controls {
     padding: 4px;
     gap: 3px;
+    margin-bottom: 8px;
   }
 
   button {
@@ -220,8 +223,8 @@
   }
 
   #game-container {
-    gap: 20px;
-    padding: 10px 0;
+    gap: 12px;
+    padding: 8px 0;
   }
 
   /* Very tight card spacing */
@@ -256,6 +259,7 @@
   }
 
   #status {
+    margin-top: 8px;
     font-size: 11px;
     padding: 8px;
   }
@@ -289,6 +293,7 @@
   #controls {
     padding: 3px;
     gap: 2px;
+    margin-bottom: 5px;
   }
 
   button {
@@ -312,8 +317,8 @@
   }
 
   #game-container {
-    gap: 15px;
-    padding: 8px 0;
+    gap: 10px;
+    padding: 5px 0;
   }
 
   .tableau-card {
@@ -346,6 +351,7 @@
   }
 
   #status {
+    margin-top: 5px;
     font-size: 10px;
     padding: 6px;
   }
@@ -374,7 +380,8 @@
   }
 
   #game-container {
-    gap: 20px;
+    gap: 15px;
+    padding: 10px 0;
   }
 
   .tableau-pile {
@@ -387,6 +394,11 @@
 
   #controls {
     padding: 8px;
+    margin-bottom: 10px;
+  }
+
+  #status {
+    margin-top: 10px;
   }
 
   button, select {
