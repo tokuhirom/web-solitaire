@@ -78,13 +78,13 @@
 /* Mobile (small screens) */
 @media (max-width: 480px) {
   :root {
-    --card-width: 50px;
-    --card-height: 70px;
-    --pile-spacing: 10px;
+    --card-width: 48px;
+    --card-height: 67px;
+    --pile-spacing: 7px;
   }
 
   #app {
-    padding: 10px;
+    padding: 8px;
   }
 
   #controls {
@@ -147,15 +147,15 @@
 
   /* Top row adjustments */
   #top-row {
-    gap: 8px;
+    gap: 7px;
   }
 
   .foundation-container {
-    gap: 8px;
+    gap: 7px;
   }
 
   #tableau-row {
-    gap: 8px;
+    gap: 7px;
   }
 
   /* Status bar */
